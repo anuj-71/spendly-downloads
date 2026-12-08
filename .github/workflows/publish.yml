@@ -1,0 +1,58 @@
+name: Publish Spendly APK
+
+on:
+  push:
+    branches: ['delivery/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify APK and publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPENDLY_SIGNING_SHA256: ${{ vars.SPENDLY_SIGNING_SHA256 }}
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^delivery/([1-9][0-9]{0,9})$ ]]
+          version_code="${BASH_REMATCH[1]}"
+          [[ "$version_code" -le 2100000000 ]]
+          [[ "$SPENDLY_SIGNING_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          export GH_REPO="$GITHUB_REPOSITORY"
+          sdkmanager 'build-tools;35.0.0'
+          build_tools="$ANDROID_SDK_ROOT/build-tools/35.0.0"
+          signer=$("$build_tools/apksigner" verify --print-certs Spendly.apk)
+          grep -Fxq "Signer #1 certificate SHA-256 digest: $SPENDLY_SIGNING_SHA256" <<< "$signer"
+          badging=$("$build_tools/aapt2" dump badging Spendly.apk)
+          grep -Fq "package: name='com.spendly.app' versionCode='$version_code' " <<< "$badging"
+          "$build_tools/zipalign" -c -P 16 4 Spendly.apk
+          sha256sum Spendly.apk > Spendly.apk.sha256
+          tag="android-$version_code"
+          if draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [[ "$draft" == false ]]; then
+              gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq Spendly.apk
+              echo "Spendly build $version_code is already published."
+            else
+              gh release upload "$tag" Spendly.apk Spendly.apk.sha256 --clobber
+              gh release edit "$tag" --draft=false
+            fi
+          else
+            gh release create "$tag" --draft --prerelease --target main \
+              --title "Spendly for Android · Build $version_code" \
+              --notes "Download **Spendly.apk** and open it on your Android phone to install or update. Keep your existing Spendly installation when updating a signed release from this page."
+            gh release upload "$tag" Spendly.apk Spendly.apk.sha256
+            gh release edit "$tag" --draft=false
+          fi
+          if ! gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"; then
+            echo "::warning::The release is published. The temporary delivery branch could not be removed."
+          fi
