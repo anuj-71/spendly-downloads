@@ -16,4 +16,4 @@ Use **Delete spending records** to remove transactions, groups, and splits from 
 
 Spendly uses Android libraries for its interface and QR recognition. Google Play services may fetch interface fonts. The QR library processes scanned images on the device; its SDK can send diagnostics under Google's terms. [ML Kit data disclosure](https://developers.google.com/ml-kit/terms).
 
-Spendly checks its public GitHub release list when you open the app and when you check manually in Settings. The request excludes spending records and profile data. GitHub receives the network information needed to answer the request and serve any APK you download. [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+Spendly checks its public GitHub release version when you open the app and when you check manually in Settings. The request excludes spending records and profile data. GitHub receives the network information needed to answer the request and serve any APK you download. [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
