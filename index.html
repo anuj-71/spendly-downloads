@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c2d">
+  <meta name="description" content="Spendly helps you track UPI, cash, card, and group expenses on your Android phone.">
+  <title>Spendly — Track what you spend</title>
+  <style>
+    :root{color-scheme:light;--ink:#172138;--muted:#526079;--line:#dbe2ed;--paper:#f6f8fc;--white:#fff;--blue:#3659e3;--blue-dark:#2545c6;--mint:#d8f5e9}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    a{color:var(--blue);text-underline-offset:3px}
+    a:focus-visible,button:focus-visible{outline:3px solid #f7aa35;outline-offset:3px}
+    .wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+    header{background:#111c2d;color:#fff}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+    .brand{color:#fff;text-decoration:none;font-size:1.35rem;font-weight:800;letter-spacing:-.04em}
+    .brand-mark{display:inline-grid;place-items:center;background:#65dfb6;color:#102a25;border-radius:12px;width:34px;height:34px;margin-right:10px;font-weight:900}
+    nav .links{display:flex;gap:22px;flex-wrap:wrap}
+    nav .links a{color:#dce6f7;text-decoration:none;font-size:.94rem}
+    nav .links a:hover{text-decoration:underline}
+    .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:44px;align-items:center;padding:72px 0 86px}
+    .eyebrow{text-transform:uppercase;font-weight:800;letter-spacing:.16em;font-size:.75rem;color:#77e6c2}
+    h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.08;letter-spacing:-.055em;margin:14px 0 22px;max-width:680px}
+    .hero p{max-width:590px;color:#d3ddec;font-size:1.13rem;margin:0 0 26px}
+    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:15px}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:12px;background:#76e7bf;color:#10252b;text-decoration:none;font-weight:800;box-shadow:0 7px 22px #070d1f35}
+    .button:hover{background:#a1f4d7}
+    .secondary{color:#e5ecff}
+    .release-status{font-size:.88rem;color:#b9c8df;margin-top:14px;min-height:1.5em}
+    .phone{width:min(310px,100%);margin:auto;background:#eaf0fb;color:var(--ink);border:9px solid #273b61;border-radius:38px;padding:24px 18px 22px;box-shadow:22px 28px 0 #ffffff0c,0 28px 60px #03091b66;transform:rotate(3deg)}
+    .phone-top{width:80px;height:6px;border-radius:8px;background:#9aabc7;margin:0 auto 30px}
+    .phone-label{color:#5c6b83;font-size:.8rem}
+    .phone-amount{font-size:2rem;font-weight:800;letter-spacing:-.05em;margin:1px 0 22px}
+    .phone-card{background:#fff;border-radius:16px;padding:16px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;box-shadow:0 5px 15px #1721380c}
+    .phone-card span{color:#57637a}.phone-card strong{white-space:nowrap}
+    .phone-strip{height:10px;border-radius:8px;background:linear-gradient(90deg,#3764e7 65%,#cbd8f0 65%);margin:20px 0 8px}
+    main section{padding:70px 0}
+    .section-head{max-width:680px;margin-bottom:26px}
+    h2{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 12px}
+    h3{font-size:1.12rem;margin:0 0 8px}
+    .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+    .card p{margin:0;color:var(--muted)}
+    .number{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e8edff;color:#2b4aca;font-weight:800;margin-bottom:18px}
+    .install{background:#eaf0fb;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:26px 0}
+    .note{padding:18px 20px;border-left:4px solid #3659e3;background:#fff;border-radius:0 10px 10px 0;color:#37455e}
+    .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    footer{background:#111c2d;color:#c5d0e2;padding:34px 0}
+    footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    footer a{color:#e3ecff}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:54px 0 70px}.phone{display:none}.grid,.steps,.faq{grid-template-columns:1fr}nav{align-items:flex-start;padding:19px 0;flex-direction:column}.links{gap:16px!important}main section{padding:54px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.phone{transform:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">S</span>Spendly</a>
+        <div class="links"><a href="#features">What it does</a><a href="#install">Install</a><a href="#updates">Updates</a></div>
+      </nav>
+      <div class="hero" id="top">
+        <div>
+          <div class="eyebrow">Android expense tracker</div>
+          <h1>Know where your money goes.</h1>
+          <p>Record UPI, cash, card, and group expenses in one place. Set a budget and see your spending clearly.</p>
+          <div class="actions"><a class="button" id="download" href="https://github.com/anuj-71/spendly-downloads/releases" rel="noopener">View Android downloads</a><a class="secondary" href="#install">How to install</a></div>
+          <div class="release-status" id="release-status" role="status" aria-live="polite">Android 8.0 or newer required</div>
+        </div>
+        <div class="phone" role="img" aria-label="Illustration of a spending dashboard">
+          <div class="phone-top"></div><div class="phone-label">This month</div><div class="phone-amount">Your spending</div>
+          <div class="phone-card"><span>UPI payments</span><strong>Track</strong></div>
+          <div class="phone-card"><span>Cash and card</span><strong>Add</strong></div>
+          <div class="phone-card"><span>Monthly budget</span><strong>Review</strong></div>
+          <div class="phone-strip"></div><div class="phone-label">A clearer view of everyday expenses</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="features" class="wrap">
+      <div class="section-head"><h2>Everyday spending, together.</h2><p class="muted">Spendly stores your ledger on your phone. A compatible UPI app handles any payment you choose to make.</p></div>
+      <div class="grid">
+        <div class="card"><h3>Record any expense</h3><p>Add cash, card, UPI, or other expenses directly. A QR scanner is optional.</p></div>
+        <div class="card"><h3>Follow your budget</h3><p>Set a monthly budget and review your spending from Home and Analytics.</p></div>
+        <div class="card"><h3>Keep groups clear</h3><p>Track shared expenses and settlements alongside your own history.</p></div>
+      </div>
+    </section>
+    <section class="install" id="install"><div class="wrap">
+      <div class="section-head"><h2>Install Spendly on Android</h2><p class="muted">Download the signed APK from the official Spendly GitHub release. You do not need a GitHub account to install it.</p></div>
+      <ol class="steps">
+        <li class="card"><div class="number">1</div><h3>Download</h3><p>On your Android phone, tap the download button above. If it opens the releases list, choose the newest release and tap <strong>Spendly.apk</strong> under Assets.</p></li>
+        <li class="card"><div class="number">2</div><h3>Open the file</h3><p>Open the completed download from your browser or your phone’s Downloads app.</p></li>
+        <li class="card"><div class="number">3</div><h3>Allow this install</h3><p>Android may ask you to allow the browser or Files app to install this APK. Review the prompt and allow it if you want to continue.</p></li>
+        <li class="card"><div class="number">4</div><h3>Install and open</h3><p>Tap <strong>Install</strong>, then <strong>Open</strong>. Follow the in-app tutorial. To pay through UPI, you also need a compatible UPI app.</p></li>
+      </ol>
+      <div class="note"><strong>Already using Spendly?</strong> Install the newer APK over an existing copy from this release page to keep your data. Do not uninstall the app as an update step. A test copy signed with a different key cannot be updated this way. Export any records you need before changing installations; Spendly cannot currently import that CSV.</div>
+    </div></section>
+    <section class="wrap" id="updates">
+      <div class="section-head"><h2>Updates and help</h2><p class="muted">Spendly checks its public release feed when you open the app. You can also use <strong>Settings → Check for updates</strong>.</p></div>
+      <div class="faq">
+        <div class="card"><h3>How do I update?</h3><p>Tap the update option in Spendly, download the new APK, and approve installation in Android. Your phone controls the final install.</p></div>
+        <div class="card"><h3>Where do I report a problem?</h3><p>Use <a href="https://github.com/anuj-71/spendly-downloads/issues/new" rel="noopener">GitHub Issues</a> to report an app problem. A GitHub account is required. Do not post payment IDs, UPI IDs, or other private financial details.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><div><strong>Spendly</strong><br>Made for everyday spending on Android.</div><div><a href="https://github.com/anuj-71/spendly-downloads/releases">All releases</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Payment terms</a></div></div></footer>
+  <script>
+    (async () => {
+      const button = document.getElementById('download');
+      const status = document.getElementById('release-status');
+      try {
+        const response = await fetch('latest-android.txt', {cache: 'no-store'});
+        if (!response.ok) throw new Error('Version feed unavailable');
+        const tag = (await response.text()).trim();
+        const match = /^android-([1-9][0-9]{0,9})$/.exec(tag);
+        if (!match || Number(match[1]) > 2100000000) throw new Error('Invalid version');
+        const version = match[1];
+        button.href = `https://github.com/anuj-71/spendly-downloads/releases/download/android-${version}/Spendly.apk`;
+        button.textContent = 'Download Spendly APK';
+        status.textContent = `Latest published build ${version} · Android 8.0 or newer`;
+      } catch (_) {
+        status.textContent = 'Choose the newest APK from the releases page · Android 8.0 or newer';
+      }
+    })();
+  </script>
+</body>
+</html>
