@@ -1,4 +1,4 @@
-name: Publish Spendly APK
+name: Publish JebNazar APK
 
 on:
   push:
@@ -33,27 +33,30 @@ jobs:
           if [[ ! -x "$build_tools/apksigner" ]]; then
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
           fi
-          signer=$("$build_tools/apksigner" verify --print-certs Spendly.apk)
+          signer=$("$build_tools/apksigner" verify --print-certs JebNazar.apk)
           grep -Fxq "Signer #1 certificate SHA-256 digest: $SPENDLY_SIGNING_SHA256" <<< "$signer"
-          badging=$("$build_tools/aapt2" dump badging Spendly.apk)
+          badging=$("$build_tools/aapt2" dump badging JebNazar.apk)
           grep -Fq "package: name='com.spendly.app' versionCode='$version_code' " <<< "$badging"
-          "$build_tools/zipalign" -c -P 16 4 Spendly.apk
+          "$build_tools/zipalign" -c -P 16 4 JebNazar.apk
+          cp JebNazar.apk Spendly.apk
+          sha256sum JebNazar.apk > JebNazar.apk.sha256
           sha256sum Spendly.apk > Spendly.apk.sha256
           tag="android-$version_code"
           if draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null); then
             if [[ "$draft" == false ]]; then
+              gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq JebNazar.apk
               gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq Spendly.apk
-              echo "Spendly build $version_code is already published."
+              echo "JebNazar build $version_code is already published."
             else
-              gh release upload "$tag" Spendly.apk Spendly.apk.sha256 --clobber
-              gh release edit "$tag" --draft=false
+              gh release upload "$tag" JebNazar.apk JebNazar.apk.sha256 Spendly.apk Spendly.apk.sha256 --clobber
+              gh release edit "$tag" --draft=false --prerelease=false
             fi
           else
-            gh release create "$tag" --draft --prerelease --target main \
-              --title "Spendly for Android · Build $version_code" \
-              --notes "Download **Spendly.apk** and open it on your Android phone to install or update. Keep your existing Spendly installation when updating a signed release from this page."
-            gh release upload "$tag" Spendly.apk Spendly.apk.sha256
-            gh release edit "$tag" --draft=false
+            gh release create "$tag" --draft --target main \
+              --title "JebNazar for Android · Build $version_code" \
+              --notes "Download **JebNazar.apk** and open it on your Android phone to install or update. Existing signed Spendly installations update in place and keep their local data. **Spendly.apk** contains the same signed build for older in-app update links."
+            gh release upload "$tag" JebNazar.apk JebNazar.apk.sha256 Spendly.apk Spendly.apk.sha256
+            gh release edit "$tag" --draft=false --prerelease=false
           fi
 
           publisher_status=pending
@@ -69,7 +72,7 @@ jobs:
               break
             fi
             if gh api --silent --method PUT "$endpoint" -f branch=main -f sha="$previous_sha" \
-                -f message="Announce Spendly build $version_code" -f content="$encoded_tag"; then
+                -f message="Announce JebNazar build $version_code" -f content="$encoded_tag"; then
               publisher_status=updated
               break
             fi
