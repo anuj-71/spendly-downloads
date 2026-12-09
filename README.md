@@ -2,9 +2,11 @@
 
 Spendly tracks spending, records cash and card expenses, and opens your chosen UPI app when you scan a payment QR code. Your ledger stays on your phone.
 
+**[Get Spendly for Android](https://anuj-71.github.io/spendly-downloads/)** — download the latest signed APK, follow the phone installation guide, and read the privacy and payment terms.
+
 ## Install or update
 
-1. Open [Spendly releases](https://github.com/anuj-71/spendly-downloads/releases) on your Android phone.
+1. Open the [Spendly download page](https://anuj-71.github.io/spendly-downloads/) on your Android phone. You can also use [all releases](https://github.com/anuj-71/spendly-downloads/releases).
 2. Open the newest build and download **Spendly.apk** under **Assets**.
 3. Open the downloaded APK and follow Android's installation prompts. If Android asks, allow your browser to install the file.
 
