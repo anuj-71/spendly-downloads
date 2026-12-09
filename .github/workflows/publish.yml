@@ -49,14 +49,24 @@ jobs:
               echo "JebNazar build $version_code is already published."
             else
               gh release upload "$tag" JebNazar.apk JebNazar.apk.sha256 Spendly.apk Spendly.apk.sha256 --clobber
-              gh release edit "$tag" --draft=false --prerelease=false
+              gh release edit "$tag" --draft=false --prerelease=false --latest
             fi
           else
+            printf '%s\n' \
+              'JebNazar 1.1 is the new name for Spendly.' \
+              '' \
+              '- Install **JebNazar.apk** on Android 8.0 or newer. Existing public signed Spendly copies update in place and keep their local ledger.' \
+              '- New test builds use a separate package so they cannot block public updates.' \
+              '- Budget and name editing, feedback, and update checks have been improved.' \
+              '- **Spendly.apk** is the same signed build for update links in older versions.' \
+              '' \
+              'If Android reports App not installed, see the [installation help](https://anuj-71.github.io/spendly-downloads/#help). Early debug APKs used a different signing key and cannot be upgraded in place; export records before uninstalling one.' \
+              > "$RUNNER_TEMP/release-notes.md"
             gh release create "$tag" --draft --target main \
-              --title "JebNazar for Android · Build $version_code" \
-              --notes "Download **JebNazar.apk** and open it on your Android phone to install or update. Existing signed Spendly installations update in place and keep their local data. **Spendly.apk** contains the same signed build for older in-app update links."
+              --title "JebNazar 1.1 for Android · Build $version_code" \
+              --notes-file "$RUNNER_TEMP/release-notes.md"
             gh release upload "$tag" JebNazar.apk JebNazar.apk.sha256 Spendly.apk Spendly.apk.sha256
-            gh release edit "$tag" --draft=false --prerelease=false
+            gh release edit "$tag" --draft=false --prerelease=false --latest
           fi
 
           publisher_status=pending
