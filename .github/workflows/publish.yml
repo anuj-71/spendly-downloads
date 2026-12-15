@@ -60,7 +60,7 @@ jobs:
               '- Budget and name editing, feedback, and update checks have been improved.' \
               '- **Spendly.apk** is the same signed build for update links in older versions.' \
               '' \
-              'If Android reports App not installed, see the [installation help](https://anuj-71.github.io/spendly-downloads/#help). Early debug APKs used a different signing key and cannot be upgraded in place; export records before uninstalling one.' \
+              'If Android reports App not installed, see the [installation help](https://jebnazar.github.io/#help). Early debug APKs used a different signing key and cannot be upgraded in place; export records before uninstalling one.' \
               > "$RUNNER_TEMP/release-notes.md"
             gh release create "$tag" --draft --target main \
               --title "JebNazar 1.1 for Android · Build $version_code" \
