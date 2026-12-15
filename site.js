@@ -12,7 +12,7 @@
       if (!match || Number(match[1]) > 2100000000) throw new Error('Invalid version');
 
       const version = match[1];
-      const apk = `https://github.com/anuj-71/spendly-downloads/releases/download/android-${version}/JebNazar.apk`;
+      const apk = `https://github.com/jebnazar/jebnazar.github.io/releases/download/android-${version}/JebNazar.apk`;
       downloads.forEach(link => { link.href = apk; });
       checksums.forEach(link => { link.href = `${apk}.sha256`; });
       releaseStatus.textContent = `Latest signed build ${version} · Android 8.0+`;
