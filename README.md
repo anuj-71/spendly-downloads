@@ -4,6 +4,8 @@ JebNazar tracks spending, records cash and card expenses, and opens your chosen 
 
 **[Get JebNazar for Android](https://anuj-71.github.io/spendly-downloads/)** — download the latest signed APK, follow the phone installation guide, and read the privacy and payment terms.
 
+The download page includes a 30-second tour of manual expense entry, UPI handoff, budgets, analytics, and group splits. The video uses illustrative records and credits its music on the page.
+
 ## Install or update
 
 1. Open the [JebNazar download page](https://anuj-71.github.io/spendly-downloads/) on your Android phone. You can also use [all releases](https://github.com/anuj-71/spendly-downloads/releases).
